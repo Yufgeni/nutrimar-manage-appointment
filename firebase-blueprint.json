@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered patient or single clinic administrator profile with weekly cancellation policy counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["patient", "admin"] },
+        "weeklyStrikeCount": { "type": "number" },
+        "strikeWeekKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "policyBlockedWeek": { "type": "string", "maxLength": 12 },
+        "clinicalGoal": { "type": "string", "maxLength": 200 },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "currentWeightKg": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "role",
+        "weeklyStrikeCount",
+        "strikeWeekKey",
+        "policyBlockedWeek",
+        "clinicalGoal",
+        "allergies",
+        "currentWeightKg",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Single-document database configuration storing the sole authorized NutriMar administrator email.",
+      "type": "object",
+      "properties": {
+        "configId": { "type": "string", "enum": ["admin"] },
+        "adminEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configId", "adminEmail", "updatedAt"]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Editable NutriMar clinic contact information and consultation service prices managed exclusively by the clinic owner.",
+      "type": "object",
+      "properties": {
+        "settingsId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clinicName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nutritionistName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "credentials": { "type": "string", "maxLength": 160 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "contactPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "location": { "type": "string", "maxLength": 180 },
+        "hoursLabel": { "type": "string", "maxLength": 120 },
+        "servicePrices": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "settingsId",
+        "clinicName",
+        "nutritionistName",
+        "credentials",
+        "contactEmail",
+        "contactPhone",
+        "location",
+        "hoursLabel",
+        "servicePrices",
+        "updatedAt"
+      ]
+    },
+    "BulletinPost": {
+      "title": "BulletinPost",
+      "description": "Daily informational bulletin published by the nutritionist with text and an optional compressed image for patients.",
+      "type": "object",
+      "properties": {
+        "bulletinId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "imageUrl": { "type": "string", "maxLength": 350000 },
+        "publishDate": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bulletinId",
+        "title",
+        "content",
+        "imageUrl",
+        "publishDate",
+        "authorName",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Zero-PII atomic calendar lock preventing double booking for a specific date and time.",
+      "type": "object",
+      "properties": {
+        "slotId": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}$" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "maxLength": 5, "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["booked", "blocked"] },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotId", "date", "time", "status", "appointmentId", "ownerId", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled nutritionist consultation linked atomically to a calendar slot and online payment.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "patientEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "serviceId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "maxLength": 5, "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "slotId": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}$" },
+        "durationMinutes": { "type": "number" },
+        "priceMxn": { "type": "number" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled", "no_show", "auto_cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending", "refunded"] },
+        "paymentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "rescheduleCount": { "type": "number" },
+        "weekKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "reminder24hSent": { "type": "boolean" },
+        "reminder2hSent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appointmentId",
+        "patientId",
+        "patientName",
+        "patientEmail",
+        "serviceId",
+        "serviceName",
+        "date",
+        "time",
+        "slotId",
+        "durationMinutes",
+        "priceMxn",
+        "status",
+        "paymentStatus",
+        "paymentId",
+        "notes",
+        "rescheduleCount",
+        "weekKey",
+        "reminder24hSent",
+        "reminder2hSent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Online payment transaction record associated with a nutrition appointment.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "amountMxn": { "type": "number" },
+        "currency": { "type": "string", "enum": ["MXN"] },
+        "method": { "type": "string", "enum": ["card", "transfer"] },
+        "cardLast4": { "type": "string", "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "receiptCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["paid", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "paymentId",
+        "appointmentId",
+        "patientId",
+        "patientName",
+        "amountMxn",
+        "currency",
+        "method",
+        "cardLast4",
+        "receiptCode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PolicyEvent": {
+      "title": "PolicyEvent",
+      "description": "Audit log of weekly reschedules, no-shows, and automatic cancellations.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["reschedule", "no_show", "auto_cancellation"] },
+        "weekKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "patientId", "appointmentId", "type", "weekKey", "reason", "createdAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Email notification and automated reminder dispatch history.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["booking_confirmed", "rescheduled", "reminder_24h", "reminder_2h", "auto_cancelled", "payment_receipt"]
+        },
+        "subject": { "type": "string", "maxLength": 200 },
+        "bodyPreview": { "type": "string", "maxLength": 1000 },
+        "deliveryStatus": { "type": "string", "enum": ["sent_smtp", "queued_sandbox", "scheduled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "logId",
+        "recipientUid",
+        "recipientEmail",
+        "appointmentId",
+        "type",
+        "subject",
+        "bodyPreview",
+        "deliveryStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Database-managed single-document configuration defining the sole NutriMar administrator email."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated per owner or the single NutriMar clinic administrator."
+    },
+    "/clinicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Clinic contact information (email, phone, hours) and consultation service prices writable solely by the administrator."
+    },
+    "/bulletins/{bulletinId}": {
+      "schema": { "$ref": "#/entities/BulletinPost" },
+      "description": "Daily nutrition bulletins with text and optional image published exclusively by the administrator for patients."
+    },
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Atomic date+time lock documents preventing double bookings across the calendar."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Nutritionist appointments with weekly strike tracking and terminal state locking."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Online payment receipts and refund states linked to appointments."
+    },
+    "/policyEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/PolicyEvent" },
+      "description": "Weekly policy audit trail for reschedules, no-shows, and automatic cancellations."
+    },
+    "/notificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Automated email reminder and confirmation dispatch logs."
+    }
+  }
+}

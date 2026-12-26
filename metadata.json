@@ -1,0 +1,6 @@
+{
+  "name": "NutriVela — Citas y Gestión Nutricional",
+  "description": "Plataforma clínica para reservar citas con nutriólogo con bloqueo de horarios en tiempo real, autenticación de dos factores, recordatorios automáticos por correo, pagos en línea y panel administrativo de pacientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
