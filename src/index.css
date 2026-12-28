@@ -4,12 +4,33 @@
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* NutriMar Botanical Palette (#93A267 Sage Olive + #F5EFDF Warm Linen) */
+  --color-sage: #93A267;
+  --color-sage-hover: #7E8D54;
+  --color-sage-ink: #5A6838;
+  --color-sage-deep: #364021;
+  --color-linen: #F5EFDF;
+  --color-linen-card: #FAF6EB;
+  --color-linen-muted: #ECE4CF;
+  --color-linen-border: #DDD4BC;
+  --color-linen-border-strong: #C9BEA0;
+  --color-ink: #26291D;
+  --color-ink-secondary: #4F5442;
+  --color-ink-muted: #707560;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #F5EFDF;
+    color: #26291D;
+  }
+
+  body {
+    background-color: #F5EFDF;
+    color: #26291D;
   }
 
   h1, h2, h3, h4 {
@@ -18,7 +39,7 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #0F5C4D;
+    outline-color: #93A267;
   }
 }
 

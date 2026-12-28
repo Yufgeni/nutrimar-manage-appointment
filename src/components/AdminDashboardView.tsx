@@ -97,9 +97,9 @@ interface AdminDashboardViewProps {
 }
 
 const STATUS_META: Record<AppointmentStatus, { label: string; tone: string }> = {
-  scheduled: { label: 'Confirmada', tone: 'text-[#0F5C4D] font-medium' },
-  completed: { label: 'Completada', tone: 'text-slate-700 font-medium' },
-  cancelled: { label: 'Cancelada', tone: 'text-slate-500' },
+  scheduled: { label: 'Confirmada', tone: 'text-sage-ink font-medium' },
+  completed: { label: 'Completada', tone: 'text-ink-secondary font-medium' },
+  cancelled: { label: 'Cancelada', tone: 'text-ink-muted' },
   no_show: { label: 'No asistió', tone: 'text-red-700 font-medium' },
   auto_cancelled: { label: 'Auto-cancelada (3/3)', tone: 'text-red-700 font-semibold' },
 };
@@ -319,7 +319,7 @@ export function AdminDashboardView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `nutrivela-pagos-${toDateStr(new Date())}.csv`;
+    link.download = `nutrimar-pagos-${toDateStr(new Date())}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -329,10 +329,10 @@ export function AdminDashboardView({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6 items-start">
       {/* Admin Sidebar Navigation */}
-      <aside className="bg-white border border-slate-200 rounded-xl p-4 space-y-6">
+      <aside className="bg-linen-card border border-linen-border rounded-xl p-4 space-y-6">
         <div className="px-2 pt-1 space-y-0.5">
-          <p className="text-xs font-medium text-[#0F5C4D]">Panel de administración</p>
-          <h1 className="text-lg font-semibold text-slate-900">Gestión clínica</h1>
+          <p className="text-xs font-medium text-sage-ink">Panel de administración</p>
+          <h1 className="text-lg font-semibold text-ink">Gestión clínica</h1>
         </div>
 
         <nav className="space-y-1" aria-label="Secciones del panel administrativo">
@@ -360,8 +360,8 @@ export function AdminDashboardView({
                 aria-current={active ? 'page' : undefined}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-[#0F5C4D] text-white'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-sage text-linen-card'
+                    : 'text-ink-secondary hover:bg-linen-muted hover:text-ink'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -370,7 +370,7 @@ export function AdminDashboardView({
                 </span>
                 <span
                   className={`text-xs font-mono tabular-nums ${
-                    active ? 'text-emerald-100' : 'text-slate-400'
+                    active ? 'text-linen/85' : 'text-ink-muted'
                   }`}
                 >
                   {item.count}
@@ -380,11 +380,11 @@ export function AdminDashboardView({
           })}
         </nav>
 
-        <div className="pt-4 border-t border-slate-200 px-2 space-y-2">
-          <p className="text-xs font-medium text-slate-700">Regla de cancelación semanal</p>
-          <p className="text-xs text-slate-500 leading-relaxed">
+        <div className="pt-4 border-t border-linen-border px-2 space-y-2">
+          <p className="text-xs font-medium text-ink">Regla de cancelación semanal</p>
+          <p className="text-xs text-ink-muted leading-relaxed">
             Al registrar la 3.ª falta o reagendamiento de un paciente en la semana{' '}
-            <span className="font-mono text-slate-700">{currentWeekKey}</span>, sus citas activas se cancelan automáticamente.
+            <span className="font-mono text-ink-secondary">{currentWeekKey}</span>, sus citas activas se cancelan automáticamente.
           </p>
         </div>
       </aside>
@@ -392,12 +392,12 @@ export function AdminDashboardView({
       {/* Main Admin Workspace */}
       <div className="min-w-0 space-y-6">
         {/* Contextual Breadcrumb & Primary Action Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-linen-border pb-4">
           <div className="space-y-0.5">
-            <p className="text-xs text-slate-500">
-              Panel clínico / <span className="text-slate-900 font-medium">{TAB_TITLES[activeTab]}</span>
+            <p className="text-xs text-ink-muted">
+              Panel clínico / <span className="text-ink font-medium">{TAB_TITLES[activeTab]}</span>
             </p>
-            <h2 className="text-xl font-semibold text-slate-900">{TAB_TITLES[activeTab]}</h2>
+            <h2 className="text-xl font-semibold text-ink">{TAB_TITLES[activeTab]}</h2>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
@@ -405,7 +405,7 @@ export function AdminDashboardView({
               type="button"
               disabled={busyId === 'batch_reminders'}
               onClick={() => void handleRunBatchReminders()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-[#0F5C4D] hover:bg-[#0B473B] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-linen-card bg-sage hover:bg-sage-hover disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
             >
               <BellRing className="w-3.5 h-3.5" />
               <span>
@@ -418,30 +418,30 @@ export function AdminDashboardView({
         </div>
 
         {/* KPI Metric Strip — Flat Single Elevation with Crisp Hairline Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-          <div className="bg-white p-4 sm:p-5">
-            <p className="text-xs text-slate-500">Citas confirmadas</p>
-            <p className="text-2xl font-mono font-semibold text-slate-900 tabular-nums mt-1">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-linen-border border border-linen-border rounded-xl overflow-hidden">
+          <div className="bg-linen-card p-4 sm:p-5">
+            <p className="text-xs text-ink-muted">Citas confirmadas</p>
+            <p className="text-2xl font-mono font-semibold text-ink tabular-nums mt-1">
               {kpis.scheduledCount}
             </p>
           </div>
-          <div className="bg-white p-4 sm:p-5">
-            <p className="text-xs text-slate-500">Ingresos cobrados</p>
-            <p className="text-2xl font-mono font-semibold text-[#0F5C4D] tabular-nums mt-1">
+          <div className="bg-linen-card p-4 sm:p-5">
+            <p className="text-xs text-ink-muted">Ingresos cobrados</p>
+            <p className="text-2xl font-mono font-semibold text-sage-ink tabular-nums mt-1">
               {formatCurrencyMxn(kpis.paidRevenue)}
             </p>
           </div>
-          <div className="bg-white p-4 sm:p-5">
-            <p className="text-xs text-slate-500">Pacientes activos</p>
-            <p className="text-2xl font-mono font-semibold text-slate-900 tabular-nums mt-1">
+          <div className="bg-linen-card p-4 sm:p-5">
+            <p className="text-xs text-ink-muted">Pacientes activos</p>
+            <p className="text-2xl font-mono font-semibold text-ink tabular-nums mt-1">
               {kpis.patientsCount}
             </p>
           </div>
-          <div className="bg-white p-4 sm:p-5">
-            <p className="text-xs text-slate-500">Alertas de política</p>
+          <div className="bg-linen-card p-4 sm:p-5">
+            <p className="text-xs text-ink-muted">Alertas de política</p>
             <p
               className={`text-2xl font-mono font-semibold tabular-nums mt-1 ${
-                kpis.policyAlerts > 0 ? 'text-amber-700' : 'text-slate-900'
+                kpis.policyAlerts > 0 ? 'text-amber-700' : 'text-ink'
               }`}
             >
               {kpis.policyAlerts}
@@ -457,7 +457,7 @@ export function AdminDashboardView({
                 ? 'bg-red-50 border-red-200 text-red-900'
                 : notice.tone === 'warning'
                   ? 'bg-amber-50 border-amber-200 text-amber-900'
-                  : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  : 'bg-sage/15 border-sage/45 text-sage-deep'
             }`}
           >
             <span>{notice.text}</span>
@@ -474,9 +474,9 @@ export function AdminDashboardView({
 
         {/* TAB 1: APPOINTMENTS */}
         {activeTab === 'appointments' && (
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="p-4 sm:px-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="bg-linen-card border border-linen-border rounded-xl overflow-hidden">
+            <div className="p-4 sm:px-6 border-b border-linen-border flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-linen-muted rounded-lg">
                 {(
                   [
                     { id: 'all', label: 'Todas' },
@@ -492,8 +492,8 @@ export function AdminDashboardView({
                     onClick={() => setStatusFilter(tab.id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       statusFilter === tab.id
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-linen-card text-ink shadow-sm'
+                        : 'text-ink-secondary hover:text-ink'
                     }`}
                   >
                     {tab.label}
@@ -502,14 +502,14 @@ export function AdminDashboardView({
               </div>
 
               <div className="relative w-full md:w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Buscar paciente o consulta…"
                   aria-label="Buscar citas por paciente o consulta"
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#0F5C4D]"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs text-ink bg-linen border border-linen-border-strong rounded-lg focus:bg-linen-card focus:border-sage"
                 />
               </div>
             </div>
@@ -517,7 +517,7 @@ export function AdminDashboardView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70">
+                  <tr className="border-b border-linen-border text-xs font-medium text-ink-muted bg-linen/70">
                     <th className="py-3 px-3.5">Fecha y hora</th>
                     <th className="py-3 px-3.5">Paciente</th>
                     <th className="py-3 px-3.5">Consulta</th>
@@ -525,10 +525,10 @@ export function AdminDashboardView({
                     <th className="py-3 px-3.5 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-linen-border text-sm">
                   {filteredAppointments.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-xs text-slate-500">
+                      <td colSpan={5} className="py-10 text-center text-xs text-ink-muted">
                         No hay citas que coincidan con el filtro actual.
                       </td>
                     </tr>
@@ -537,22 +537,22 @@ export function AdminDashboardView({
                       const meta = STATUS_META[appt.status];
                       const isBusy = busyId === appt.appointmentId;
                       return (
-                        <tr key={appt.appointmentId} className="hover:bg-slate-50/60">
+                        <tr key={appt.appointmentId} className="hover:bg-linen/60">
                           <td className="py-3 px-3.5 whitespace-nowrap">
-                            <p className="font-mono text-xs font-medium text-slate-900 tabular-nums">
+                            <p className="font-mono text-xs font-medium text-ink tabular-nums">
                               {formatDateShortEs(appt.date)} · {appt.time}
                             </p>
-                            <p className="text-[11px] text-slate-500 font-mono tabular-nums">
+                            <p className="text-[11px] text-ink-muted font-mono tabular-nums">
                               {appt.weekKey}
                             </p>
                           </td>
                           <td className="py-3 px-3.5 max-w-[200px]">
-                            <p className="font-medium text-slate-900 text-sm truncate">{appt.patientName}</p>
-                            <p className="text-xs text-slate-500 truncate">{appt.patientEmail}</p>
+                            <p className="font-medium text-ink text-sm truncate">{appt.patientName}</p>
+                            <p className="text-xs text-ink-muted truncate">{appt.patientEmail}</p>
                           </td>
                           <td className="py-3 px-3.5 max-w-[190px]">
-                            <p className="text-xs font-medium text-slate-800 truncate">{appt.serviceName}</p>
-                            <p className="text-[11px] text-slate-500 font-mono tabular-nums whitespace-nowrap">
+                            <p className="text-xs font-medium text-ink truncate">{appt.serviceName}</p>
+                            <p className="text-[11px] text-ink-muted font-mono tabular-nums whitespace-nowrap">
                               {formatCurrencyMxn(appt.priceMxn)} ·{' '}
                               {appt.paymentStatus === 'paid' ? 'Pagado' : appt.paymentStatus}
                             </p>
@@ -573,7 +573,7 @@ export function AdminDashboardView({
                                       `Cita de ${appt.patientName} marcada como completada.`
                                     )
                                   }
-                                  className="px-2 py-1 text-xs font-medium text-[#0F5C4D] hover:bg-emerald-50 border border-emerald-200 rounded-md"
+                                  className="px-2 py-1 text-xs font-medium text-sage-ink hover:bg-sage/15 border border-sage/45 rounded-md transition-colors"
                                 >
                                   Completar
                                 </button>
@@ -581,7 +581,7 @@ export function AdminDashboardView({
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => void handleNoShowClick(appt)}
-                                  className="px-2 py-1 text-xs font-medium text-amber-800 hover:bg-amber-50 border border-amber-200 rounded-md"
+                                  className="px-2 py-1 text-xs font-medium text-amber-800 hover:bg-amber-50 border border-amber-200 rounded-md transition-colors"
                                 >
                                   No asistió
                                 </button>
@@ -595,7 +595,7 @@ export function AdminDashboardView({
                                       `Recordatorio enviado por correo a ${appt.patientEmail}.`
                                     )
                                   }
-                                  className="px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 rounded-md"
+                                  className="px-2 py-1 text-xs font-medium text-ink-secondary hover:bg-linen-muted border border-linen-border rounded-md transition-colors"
                                 >
                                   Recordar
                                 </button>
@@ -610,13 +610,13 @@ export function AdminDashboardView({
                                     )
                                   }
                                   aria-label={`Cancelar cita de ${appt.patientName}`}
-                                  className="p-1 text-red-600 hover:bg-red-50 border border-red-200 rounded-md"
+                                  className="p-1 text-red-600 hover:bg-red-50 border border-red-200 rounded-md transition-colors"
                                 >
                                   <CalendarX className="w-3.5 h-3.5" />
                                 </button>
                               </div>
                             ) : (
-                              <span className="text-xs text-slate-400">Sin acciones</span>
+                              <span className="text-xs text-ink-muted">Sin acciones</span>
                             )}
                           </td>
                         </tr>
@@ -631,20 +631,20 @@ export function AdminDashboardView({
 
         {/* TAB 2: PATIENTS & USERS */}
         {activeTab === 'patients' && (
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="p-4 sm:px-6 border-b border-slate-200 flex items-center justify-between gap-3">
-              <p className="text-xs text-slate-600">
+          <div className="bg-linen-card border border-linen-border rounded-xl overflow-hidden">
+            <div className="p-4 sm:px-6 border-b border-linen-border flex items-center justify-between gap-3">
+              <p className="text-xs text-ink-secondary">
                 Directorio de pacientes registrados (administración exclusiva del titular) y estado de incidencias semanales.
               </p>
               <div className="relative w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Buscar paciente…"
                   aria-label="Buscar pacientes"
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#0F5C4D]"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs text-ink bg-linen border border-linen-border-strong rounded-lg focus:bg-linen-card focus:border-sage"
                 />
               </div>
             </div>
@@ -652,7 +652,7 @@ export function AdminDashboardView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70">
+                  <tr className="border-b border-linen-border text-xs font-medium text-ink-muted bg-linen/70">
                     <th className="py-3 px-4">Usuario</th>
                     <th className="py-3 px-4">Objetivo / Alergias</th>
                     <th className="py-3 px-4">Teléfono</th>
@@ -660,7 +660,7 @@ export function AdminDashboardView({
                     <th className="py-3 px-4 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-linen-border text-sm">
                   {filteredPatients.map((u) => {
                     const strikeInfo = getActiveWeeklyStrikes(
                       u.weeklyStrikeCount,
@@ -670,23 +670,23 @@ export function AdminDashboardView({
                     const strikes = strikeInfo.count;
                     const blocked = Boolean(u.policyBlockedWeek && u.policyBlockedWeek >= currentWeekKey);
                     return (
-                      <tr key={u.uid} className="hover:bg-slate-50/60">
+                      <tr key={u.uid} className="hover:bg-linen/60">
                         <td className="py-3.5 px-4">
-                          <p className="font-medium text-slate-900">{u.fullName}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="font-medium text-ink">{u.fullName}</p>
+                          <p className="text-xs text-ink-muted">
                             {u.email} · {u.role === 'admin' ? 'Administrador titular' : 'Paciente'}
                           </p>
                         </td>
                         <td className="py-3.5 px-4 max-w-xs">
-                          <p className="text-xs text-slate-800 truncate">
+                          <p className="text-xs text-ink truncate">
                             {u.clinicalGoal || 'Sin objetivo registrado'}
                           </p>
-                          <p className="text-[11px] text-slate-500 truncate">
+                          <p className="text-[11px] text-ink-muted truncate">
                             {u.currentWeightKg > 0 ? `${u.currentWeightKg} kg · ` : ''}
                             {u.allergies || 'Sin alergias'}
                           </p>
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-mono text-slate-600 tabular-nums">
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-mono text-ink-secondary tabular-nums">
                           {u.phone || 'Sin teléfono'}
                         </td>
                         <td className="py-3.5 px-5 whitespace-nowrap">
@@ -696,7 +696,7 @@ export function AdminDashboardView({
                                 ? 'text-red-700'
                                 : strikes === 2
                                   ? 'text-amber-700'
-                                  : 'text-slate-700'
+                                  : 'text-ink-secondary'
                             }`}
                           >
                             {strikes} / {WEEKLY_STRIKE_LIMIT}
@@ -708,7 +708,7 @@ export function AdminDashboardView({
                             <button
                               type="button"
                               onClick={() => openPatientEditor(u)}
-                              className="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 rounded-md"
+                              className="px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-linen-muted border border-linen-border rounded-md transition-colors"
                             >
                               Expediente
                             </button>
@@ -723,7 +723,7 @@ export function AdminDashboardView({
                                     `Incidencias semanales de ${u.fullName} restablecidas.`
                                   )
                                 }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#0F5C4D] hover:bg-emerald-50 border border-emerald-200 rounded-md"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-sage-ink hover:bg-sage/15 border border-sage/45 rounded-md transition-colors"
                               >
                                 <RotateCcw className="w-3 h-3" />
                                 <span>Restablecer</span>
@@ -742,15 +742,15 @@ export function AdminDashboardView({
 
         {/* TAB 3: PAYMENTS */}
         {activeTab === 'payments' && (
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="p-4 sm:px-6 border-b border-slate-200 flex items-center justify-between gap-3">
-              <p className="text-xs text-slate-600">
+          <div className="bg-linen-card border border-linen-border rounded-xl overflow-hidden">
+            <div className="p-4 sm:px-6 border-b border-linen-border flex items-center justify-between gap-3">
+              <p className="text-xs text-ink-secondary">
                 Cobros en línea validados y gestión de reembolsos.
               </p>
               <button
                 type="button"
                 onClick={handleExportPaymentsCsv}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-linen-muted border border-linen-border rounded-lg whitespace-nowrap transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Exportar CSV</span>
@@ -759,7 +759,7 @@ export function AdminDashboardView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70">
+                  <tr className="border-b border-linen-border text-xs font-medium text-ink-muted bg-linen/70">
                     <th className="py-3 px-5">Folio</th>
                     <th className="py-3 px-5">Paciente</th>
                     <th className="py-3 px-5">Tarjeta</th>
@@ -768,28 +768,28 @@ export function AdminDashboardView({
                     <th className="py-3 px-5 text-right">Acción</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-linen-border text-sm">
                   {payments.map((pay) => (
-                    <tr key={pay.paymentId} className="hover:bg-slate-50/60">
-                      <td className="py-3.5 px-5 font-mono text-xs font-medium text-slate-900 tabular-nums">
+                    <tr key={pay.paymentId} className="hover:bg-linen/60">
+                      <td className="py-3.5 px-5 font-mono text-xs font-medium text-ink tabular-nums">
                         {pay.receiptCode}
                       </td>
-                      <td className="py-3.5 px-5 text-slate-800">{pay.patientName}</td>
-                      <td className="py-3.5 px-5 font-mono text-xs text-slate-600 tabular-nums">
+                      <td className="py-3.5 px-5 text-ink">{pay.patientName}</td>
+                      <td className="py-3.5 px-5 font-mono text-xs text-ink-secondary tabular-nums">
                         •••• {pay.cardLast4}
                       </td>
                       <td className="py-3.5 px-5 text-xs">
                         <span
                           className={
                             pay.status === 'paid'
-                              ? 'text-[#0F5C4D] font-medium'
+                              ? 'text-sage-ink font-medium'
                               : 'text-amber-700 font-medium'
                           }
                         >
                           {pay.status === 'paid' ? 'Pagado' : 'Reembolsado'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-5 text-right font-mono font-semibold text-slate-900 tabular-nums">
+                      <td className="py-3.5 px-5 text-right font-mono font-semibold text-ink tabular-nums">
                         {formatCurrencyMxn(pay.amountMxn)}
                       </td>
                       <td className="py-3.5 px-5 text-right">
@@ -804,12 +804,12 @@ export function AdminDashboardView({
                                 `Reembolso registrado para folio ${pay.receiptCode}.`
                               )
                             }
-                            className="px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-50 border border-amber-200 rounded-md"
+                            className="px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-50 border border-amber-200 rounded-md transition-colors"
                           >
                             Reembolsar
                           </button>
                         ) : (
-                          <span className="text-xs text-slate-400">Procesado</span>
+                          <span className="text-xs text-ink-muted">Procesado</span>
                         )}
                       </td>
                     </tr>
@@ -823,27 +823,27 @@ export function AdminDashboardView({
         {/* TAB 4: EMAIL REMINDERS & POLICY LOGS */}
         {activeTab === 'reminders' && (
           <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-900">
+            <div className="bg-linen-card border border-linen-border rounded-xl overflow-hidden">
+              <div className="px-6 py-4 border-b border-linen-border flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-ink">
                   Bitácora de correos y recordatorios automáticos
                 </h3>
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-xs text-ink-muted tabular-nums">
                   {notifications.length} enviados
                 </span>
               </div>
-              <div className="divide-y divide-slate-200 max-h-[420px] overflow-y-auto">
+              <div className="divide-y divide-linen-border max-h-[420px] overflow-y-auto">
                 {notifications.map((n) => (
                   <div key={n.logId} className="p-4 px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-slate-900">{n.subject}</p>
-                      <p className="text-xs text-slate-600">{n.bodyPreview}</p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-sm font-medium text-ink">{n.subject}</p>
+                      <p className="text-xs text-ink-secondary">{n.bodyPreview}</p>
+                      <p className="text-[11px] text-ink-muted">
                         Para: {n.recipientEmail} · Estado:{' '}
                         {n.deliveryStatus === 'sent_smtp' ? 'Enviado por SMTP' : 'Registrado en buzón local'}
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums shrink-0">
+                    <span className="text-xs font-mono text-ink-muted tabular-nums shrink-0">
                       {new Date(n.createdAt).toLocaleString('es-MX', {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -854,28 +854,28 @@ export function AdminDashboardView({
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <div className="bg-linen-card border border-linen-border rounded-xl overflow-hidden">
+              <div className="px-6 py-4 border-b border-linen-border flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-700" />
                   <span>Auditoría de política semanal (reagendamientos y faltas)</span>
                 </h3>
-                <span className="text-xs text-slate-500 tabular-nums">{policyEvents.length}</span>
+                <span className="text-xs text-ink-muted tabular-nums">{policyEvents.length}</span>
               </div>
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-linen-border">
                 {policyEvents.map((ev) => (
                   <div key={ev.eventId} className="p-4 px-6 flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold text-slate-900">
+                      <p className="text-xs font-semibold text-ink">
                         {ev.type === 'auto_cancellation'
                           ? 'Cancelación automática (3/3)'
                           : ev.type === 'no_show'
                             ? 'Inasistencia registrada'
                             : 'Reagendamiento'}
                       </p>
-                      <p className="text-xs text-slate-600 mt-0.5">{ev.reason}</p>
+                      <p className="text-xs text-ink-secondary mt-0.5">{ev.reason}</p>
                     </div>
-                    <span className="text-xs font-mono text-slate-500 tabular-nums shrink-0">
+                    <span className="text-xs font-mono text-ink-muted tabular-nums shrink-0">
                       {ev.weekKey}
                     </span>
                   </div>
@@ -887,13 +887,13 @@ export function AdminDashboardView({
 
         {/* TAB 5: AVAILABILITY / SLOT BLOCKER */}
         {activeTab === 'availability' && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="bg-linen-card border border-linen-border rounded-xl p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-linen-border pb-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-ink">
                   Control manual de horarios del consultorio
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Bloquea o libera horarios específicos para evitar reservaciones durante ausencias o congresos.
                 </p>
               </div>
@@ -901,7 +901,7 @@ export function AdminDashboardView({
                 aria-label="Seleccionar fecha para bloquear horarios"
                 value={blockDate}
                 onChange={(e) => setBlockDate(e.target.value)}
-                className="px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg"
+                className="px-3 py-2 text-xs text-ink bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
               >
                 {nextOpenDates.map((d) => (
                   <option key={d} value={d}>
@@ -933,10 +933,10 @@ export function AdminDashboardView({
                     }
                     className={`p-3.5 rounded-lg border text-left space-y-1 transition-colors ${
                       isBooked
-                        ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
+                        ? 'bg-linen-muted border-linen-border text-ink-muted/70 cursor-not-allowed'
                         : isBlocked
                           ? 'bg-amber-50/70 border-amber-300 text-amber-900 hover:bg-amber-100/70'
-                          : 'bg-white border-slate-200 text-slate-900 hover:border-[#0F5C4D]'
+                          : 'bg-linen border-linen-border text-ink hover:border-sage'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -944,9 +944,9 @@ export function AdminDashboardView({
                       {isBlocked ? (
                         <Lock className="w-3.5 h-3.5 text-amber-700" />
                       ) : isBooked ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-slate-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-ink-muted/70" />
                       ) : (
-                        <Unlock className="w-3.5 h-3.5 text-[#0F5C4D]" />
+                        <Unlock className="w-3.5 h-3.5 text-sage-ink" />
                       )}
                     </div>
                     <p className="text-[11px]">
@@ -988,32 +988,32 @@ export function AdminDashboardView({
       {/* Patient Clinical File Modal */}
       {editingPatient && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="patient-editor-title"
         >
           <form
             onSubmit={handleSavePatientEdit}
-            className="bg-white border border-slate-200 rounded-xl w-full max-w-md p-6 space-y-4 relative"
+            className="bg-linen-card border border-linen-border rounded-xl w-full max-w-md p-6 space-y-4 relative"
           >
             <button
               type="button"
               onClick={() => setEditingPatient(null)}
               aria-label="Cerrar expediente"
-              className="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-900 rounded-lg"
+              className="absolute top-4 right-4 p-2 text-ink-muted hover:text-ink rounded-lg"
             >
               <X className="w-4 h-4" />
             </button>
             <div className="pr-8">
-              <h3 id="patient-editor-title" className="text-lg font-semibold text-slate-900">
+              <h3 id="patient-editor-title" className="text-lg font-semibold text-ink">
                 Expediente: {editingPatient.fullName}
               </h3>
-              <p className="text-xs text-slate-500">{editingPatient.email}</p>
+              <p className="text-xs text-ink-muted">{editingPatient.email}</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label htmlFor="admin-weight" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="admin-weight" className="block text-xs font-medium text-ink-secondary">
                   Peso actual (kg)
                 </label>
                 <input
@@ -1024,11 +1024,11 @@ export function AdminDashboardView({
                   max="400"
                   value={editWeight}
                   onChange={(e) => setEditWeight(e.target.value)}
-                  className="w-full px-3 py-2 text-sm font-mono tabular-nums border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-2 text-sm text-ink bg-linen font-mono tabular-nums border border-linen-border-strong rounded-lg focus:border-sage"
                 />
               </div>
               <div className="space-y-1">
-                <label htmlFor="admin-phone" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="admin-phone" className="block text-xs font-medium text-ink-secondary">
                   Teléfono
                 </label>
                 <input
@@ -1037,12 +1037,12 @@ export function AdminDashboardView({
                   maxLength={30}
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-2 text-sm text-ink bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
                 />
               </div>
             </div>
             <div className="space-y-1">
-              <label htmlFor="admin-goal" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="admin-goal" className="block text-xs font-medium text-ink-secondary">
                 Objetivo clínico
               </label>
               <input
@@ -1051,11 +1051,11 @@ export function AdminDashboardView({
                 maxLength={180}
                 value={editGoal}
                 onChange={(e) => setEditGoal(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm text-ink bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="admin-allergies" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="admin-allergies" className="block text-xs font-medium text-ink-secondary">
                 Alergias e intolerancias
               </label>
               <textarea
@@ -1064,20 +1064,20 @@ export function AdminDashboardView({
                 maxLength={280}
                 value={editAllergies}
                 onChange={(e) => setEditAllergies(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-sm text-ink bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
               />
             </div>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
+            <div className="flex justify-end gap-2 pt-2 border-t border-linen-border">
               <button
                 type="button"
                 onClick={() => setEditingPatient(null)}
-                className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-ink-secondary hover:bg-linen-muted rounded-lg transition-colors"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-medium text-white bg-[#0F5C4D] hover:bg-[#0B473B] rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-linen-card bg-sage hover:bg-sage-hover rounded-lg transition-colors"
               >
                 Guardar expediente
               </button>

@@ -103,12 +103,12 @@ export function AdminSettingsManager({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Contact Information Card */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-        <div className="space-y-1 border-b border-slate-200 pb-4">
-          <h3 className="text-base font-semibold text-slate-900">
+      <div className="bg-linen-card border border-linen-border rounded-xl p-6 space-y-5">
+        <div className="space-y-1 border-b border-linen-border pb-4">
+          <h3 className="text-base font-semibold text-ink">
             Datos de contacto y consultorio
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-muted">
             Actualiza tu correo electrónico, teléfono o información de atención en cualquier momento. Los cambios aparecen de inmediato en la portada, boletín y pie de página.
           </p>
         </div>
@@ -117,9 +117,9 @@ export function AdminSettingsManager({
           <div className="space-y-1.5">
             <label
               htmlFor="clinic-contact-email"
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-700"
+              className="flex items-center gap-1.5 text-xs font-medium text-ink-secondary"
             >
-              <Mail className="w-3.5 h-3.5 text-[#0F5C4D]" />
+              <Mail className="w-3.5 h-3.5 text-sage-ink" />
               <span>Correo de contacto</span>
             </label>
             <input
@@ -130,16 +130,16 @@ export function AdminSettingsManager({
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="contacto@nutrimar.mx"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="clinic-contact-phone"
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-700"
+              className="flex items-center gap-1.5 text-xs font-medium text-ink-secondary"
             >
-              <Phone className="w-3.5 h-3.5 text-[#0F5C4D]" />
+              <Phone className="w-3.5 h-3.5 text-sage-ink" />
               <span>Teléfono / WhatsApp de contacto</span>
             </label>
             <input
@@ -150,12 +150,12 @@ export function AdminSettingsManager({
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
               placeholder="+52 55 4120 8900"
-              className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="clinic-nutritionist" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="clinic-nutritionist" className="block text-xs font-medium text-ink-secondary">
               Nombre del especialista
             </label>
             <input
@@ -165,12 +165,12 @@ export function AdminSettingsManager({
               maxLength={120}
               value={nutritionistName}
               onChange={(e) => setNutritionistName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="clinic-credentials" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="clinic-credentials" className="block text-xs font-medium text-ink-secondary">
               Cédula y especialidad
             </label>
             <input
@@ -179,12 +179,12 @@ export function AdminSettingsManager({
               maxLength={160}
               value={credentials}
               onChange={(e) => setCredentials(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="clinic-location" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="clinic-location" className="block text-xs font-medium text-ink-secondary">
               Ubicación / modalidad
             </label>
             <input
@@ -193,12 +193,12 @@ export function AdminSettingsManager({
               maxLength={180}
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="clinic-hours" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="clinic-hours" className="block text-xs font-medium text-ink-secondary">
               Horario de atención
             </label>
             <input
@@ -207,25 +207,25 @@ export function AdminSettingsManager({
               maxLength={120}
               value={hoursLabel}
               onChange={(e) => setHoursLabel(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
             />
           </div>
         </div>
       </div>
 
       {/* Consultation Prices Card */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-        <div className="space-y-1 border-b border-slate-200 pb-4">
-          <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-            <DollarSign className="w-4 h-4 text-[#0F5C4D]" />
+      <div className="bg-linen-card border border-linen-border rounded-xl p-6 space-y-5">
+        <div className="space-y-1 border-b border-linen-border pb-4">
+          <h3 className="text-base font-semibold text-ink flex items-center gap-2">
+            <DollarSign className="w-4 h-4 text-sage-ink" />
             <span>Precios de consultas (MXN)</span>
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-muted">
             Modifica el costo de cada tipo de consulta. Las nuevas reservaciones tomarán estos precios automáticamente.
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200">
+        <div className="divide-y divide-linen-border">
           {services.map((service) => (
             <div
               key={service.id}
@@ -234,20 +234,20 @@ export function AdminSettingsManager({
               <div className="space-y-0.5">
                 <label
                   htmlFor={`price-${service.id}`}
-                  className="text-sm font-semibold text-slate-900 block"
+                  className="text-sm font-semibold text-ink block"
                 >
                   {service.name}
                 </label>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   {service.durationMinutes} min · Precio actual:{' '}
-                  <span className="font-mono tabular-nums text-slate-700">
+                  <span className="font-mono tabular-nums text-ink-secondary">
                     {formatCurrencyMxn(service.priceMxn)}
                   </span>
                 </p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-sm font-mono text-slate-500">$</span>
+                <span className="text-sm font-mono text-ink-muted">$</span>
                 <input
                   id={`price-${service.id}`}
                   type="number"
@@ -262,19 +262,19 @@ export function AdminSettingsManager({
                       [service.id]: e.target.value,
                     }))
                   }
-                  className="w-32 px-3 py-2 text-sm font-mono font-semibold text-right tabular-nums bg-white border border-slate-300 rounded-lg focus:border-[#0F5C4D]"
+                  className="w-32 px-3 py-2 text-sm font-mono font-semibold text-right tabular-nums bg-linen border border-linen-border-strong rounded-lg focus:border-sage"
                 />
-                <span className="text-xs font-medium text-slate-500">MXN</span>
+                <span className="text-xs font-medium text-ink-muted">MXN</span>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-end">
+        <div className="pt-4 border-t border-linen-border flex items-center justify-end">
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0F5C4D] hover:bg-[#0B473B] disabled:opacity-50 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-linen-card bg-sage hover:bg-sage-hover disabled:opacity-50 rounded-lg transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>{isSaving ? 'Guardando…' : 'Guardar cambios'}</span>

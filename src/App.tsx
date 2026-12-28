@@ -931,9 +931,9 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-linen text-ink">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-linen/95 backdrop-blur-sm border-b border-linen-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
@@ -942,14 +942,14 @@ export default function App() {
               e.preventDefault();
               setRoute('book');
             }}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="font-display text-lg font-bold tracking-tight text-ink whitespace-nowrap shrink-0"
           >
             {clinicSettings.clinicName}
           </a>
 
           {/* Zone 2: Concise Single-Line Navigation Links */}
           <nav
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-ink-secondary"
             aria-label="Navegación principal"
           >
             {navItems.map((item) => {
@@ -962,8 +962,8 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${
                     active
-                      ? 'text-slate-950 border-[#0F5C4D]'
-                      : 'border-transparent hover:text-slate-900 hover:border-slate-300'
+                      ? 'text-ink border-sage'
+                      : 'border-transparent hover:text-ink hover:border-linen-border-strong'
                   }`}
                 >
                   {item.label}
@@ -976,14 +976,14 @@ export default function App() {
           <div className="flex items-center gap-3 shrink-0">
             {currentUser ? (
               <div className="hidden md:flex items-center gap-3">
-                <span className="text-xs text-slate-600 max-w-[160px] truncate">
+                <span className="text-xs text-ink-secondary max-w-[160px] truncate">
                   {currentUser.fullName}
                 </span>
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
                   aria-label="Cerrar sesión"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-ink bg-linen-muted hover:bg-linen-border rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Salir</span>
@@ -993,7 +993,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="px-4 py-2 text-xs font-medium text-white bg-[#0F5C4D] hover:bg-[#0B473B] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold text-linen-card bg-sage hover:bg-sage-hover rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 Iniciar sesión
               </button>
@@ -1004,7 +1004,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-lg"
+              className="md:hidden p-2 text-ink-secondary hover:bg-linen-muted rounded-lg"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -1013,7 +1013,7 @@ export default function App() {
 
         {/* Mobile Dropdown Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-linen-border bg-linen-card px-4 py-3 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -1021,16 +1021,16 @@ export default function App() {
                 onClick={() => navigateTo(item.id)}
                 className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
                   route === item.id
-                    ? 'bg-emerald-50 text-[#0F5C4D]'
-                    : 'text-slate-700 hover:bg-slate-50'
+                    ? 'bg-sage/20 text-sage-deep'
+                    : 'text-ink-secondary hover:bg-linen-muted'
                 }`}
               >
                 {item.label}
               </button>
             ))}
             {currentUser && (
-              <div className="pt-2 mt-2 border-t border-slate-200 flex items-center justify-between px-3 py-2">
-                <span className="text-xs text-slate-600 truncate">{currentUser.fullName}</span>
+              <div className="pt-2 mt-2 border-t border-linen-border flex items-center justify-between px-3 py-2">
+                <span className="text-xs text-ink-secondary truncate">{currentUser.fullName}</span>
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
@@ -1113,22 +1113,22 @@ export default function App() {
       </main>
 
       {/* Quiet Clinical Footer with Editable Live Contact Info */}
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <footer className="border-t border-linen-border bg-linen-card mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
           <p>© 2026 {clinicSettings.clinicName} · Nutrición Clínica</p>
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${clinicSettings.contactEmail}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#0F5C4D] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-sage-ink transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-[#0F5C4D]" />
+              <Mail className="w-3.5 h-3.5 text-sage-ink" />
               <span>{clinicSettings.contactEmail}</span>
             </a>
             <a
               href={`tel:${clinicSettings.contactPhone.replace(/[^\d+]/g, '')}`}
-              className="inline-flex items-center gap-1.5 font-mono tabular-nums hover:text-[#0F5C4D] transition-colors"
+              className="inline-flex items-center gap-1.5 font-mono tabular-nums hover:text-sage-ink transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#0F5C4D]" />
+              <Phone className="w-3.5 h-3.5 text-sage-ink" />
               <span>{clinicSettings.contactPhone}</span>
             </a>
           </div>
